@@ -22,6 +22,13 @@ struct ContentView: View {
         NavigationStack {
             List {
                 Section {
+                    LogView()
+                        .modifier(TerminalPlatter())
+                } header: {
+                    Label("Logs", systemImage: "apple.terminal")
+                }
+                
+                Section {
                     TextField("path", text: $path)
                         .textInputAutocapitalization(.never)
                         .disableAutocorrection(true)
